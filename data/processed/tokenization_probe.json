@@ -1,0 +1,255 @@
+{
+  "language": "Yola (yola1237 / yol)",
+  "corpus_version": "0.1.0",
+  "mba_status": "deferred_to_v0.2.0 (morph_seg not yet annotated in v0.1.0)",
+  "full_word_eval_count": 1515,
+  "heldout_bpe_train_words": 1307,
+  "heldout_bpe_test_unique_words": 311,
+  "bootstrap_config": {
+    "n_boot": 2000,
+    "seed": 42,
+    "ci_level": 0.95
+  },
+  "llm_tokenizers": {
+    "o200k_base": {
+      "n_words": 1515,
+      "fertility": {
+        "mean": 2.2858,
+        "ci95": [
+          2.2482,
+          2.3234
+        ]
+      },
+      "tokens_per_char": {
+        "mean": 0.3993,
+        "ci95": [
+          0.3945,
+          0.4042
+        ]
+      },
+      "single_token_rate": {
+        "mean": 0.136,
+        "ci95": [
+          0.1188,
+          0.1545
+        ]
+      },
+      "total_tokens": 3463,
+      "total_chars": 8819
+    },
+    "cl100k_base": {
+      "n_words": 1515,
+      "fertility": {
+        "mean": 2.437,
+        "ci95": [
+          2.3947,
+          2.4785
+        ]
+      },
+      "tokens_per_char": {
+        "mean": 0.4249,
+        "ci95": [
+          0.4199,
+          0.4304
+        ]
+      },
+      "single_token_rate": {
+        "mean": 0.1076,
+        "ci95": [
+          0.0917,
+          0.1234
+        ]
+      },
+      "total_tokens": 3692,
+      "total_chars": 8819
+    },
+    "xlm-roberta-base": {
+      "n_words": 1515,
+      "fertility": {
+        "mean": 2.3109,
+        "ci95": [
+          2.2706,
+          2.3512
+        ]
+      },
+      "tokens_per_char": {
+        "mean": 0.4047,
+        "ci95": [
+          0.3994,
+          0.4101
+        ]
+      },
+      "single_token_rate": {
+        "mean": 0.1274,
+        "ci95": [
+          0.1102,
+          0.1439
+        ]
+      },
+      "total_tokens": 3501,
+      "total_chars": 8819
+    },
+    "google/mt5-base": {
+      "n_words": 1515,
+      "fertility": {
+        "mean": 2.231,
+        "ci95": [
+          2.1875,
+          2.2739
+        ]
+      },
+      "tokens_per_char": {
+        "mean": 0.3897,
+        "ci95": [
+          0.3842,
+          0.3953
+        ]
+      },
+      "single_token_rate": {
+        "mean": 0.1624,
+        "ci95": [
+          0.1445,
+          0.1822
+        ]
+      },
+      "total_tokens": 3380,
+      "total_chars": 8819
+    },
+    "Llamacha/pos_quechua": {
+      "n_words": 1515,
+      "fertility": {
+        "mean": 2.7525,
+        "ci95": [
+          2.7069,
+          2.7974
+        ]
+      },
+      "tokens_per_char": {
+        "mean": 0.4804,
+        "ci95": [
+          0.4753,
+          0.4856
+        ]
+      },
+      "single_token_rate": {
+        "mean": 0.0535,
+        "ci95": [
+          0.0429,
+          0.0653
+        ]
+      },
+      "total_tokens": 4170,
+      "total_chars": 8819
+    }
+  },
+  "heldout_bpe_sweep": {
+    "bpe_V64": {
+      "n_words": 311,
+      "fertility": {
+        "mean": 4.5498,
+        "ci95": [
+          4.3859,
+          4.717
+        ]
+      },
+      "tokens_per_char": {
+        "mean": 0.8358,
+        "ci95": [
+          0.8205,
+          0.8524
+        ]
+      },
+      "single_token_rate": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "total_tokens": 1415,
+      "total_chars": 1721,
+      "merges_learned": 35
+    },
+    "bpe_V128": {
+      "n_words": 311,
+      "fertility": {
+        "mean": 4.0418,
+        "ci95": [
+          3.9068,
+          4.1801
+        ]
+      },
+      "tokens_per_char": {
+        "mean": 0.7478,
+        "ci95": [
+          0.7304,
+          0.7655
+        ]
+      },
+      "single_token_rate": {
+        "mean": 0.0096,
+        "ci95": [
+          0.0,
+          0.0225
+        ]
+      },
+      "total_tokens": 1257,
+      "total_chars": 1721,
+      "merges_learned": 99
+    },
+    "bpe_V256": {
+      "n_words": 311,
+      "fertility": {
+        "mean": 3.5531,
+        "ci95": [
+          3.4244,
+          3.6881
+        ]
+      },
+      "tokens_per_char": {
+        "mean": 0.6575,
+        "ci95": [
+          0.6396,
+          0.6755
+        ]
+      },
+      "single_token_rate": {
+        "mean": 0.0257,
+        "ci95": [
+          0.0096,
+          0.045
+        ]
+      },
+      "total_tokens": 1105,
+      "total_chars": 1721,
+      "merges_learned": 227
+    },
+    "bpe_V512": {
+      "n_words": 311,
+      "fertility": {
+        "mean": 3.328,
+        "ci95": [
+          3.1961,
+          3.4662
+        ]
+      },
+      "tokens_per_char": {
+        "mean": 0.6127,
+        "ci95": [
+          0.5952,
+          0.6308
+        ]
+      },
+      "single_token_rate": {
+        "mean": 0.045,
+        "ci95": [
+          0.0256,
+          0.0707
+        ]
+      },
+      "total_tokens": 1035,
+      "total_chars": 1721,
+      "merges_learned": 483
+    }
+  }
+}

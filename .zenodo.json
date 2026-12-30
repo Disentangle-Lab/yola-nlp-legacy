@@ -1,0 +1,27 @@
+{
+  "title": "Yola NLP Legacy (yola1237 / yol): Multi-Layer Historical Corpus, NFC Normalizer, CLDF/Parquet Pipeline, and Cross-Linguistic Tokenization Probe",
+  "description": "Reproducible computational linguistics pipeline for Yola (Forth and Bargy dialect, County Wexford, Ireland; Glottocode: yola1237, retired ISO 639-3: yol) preserving five immutable linguistic layers from Public Domain primary sources (Jacob Poole 1867 ed. William Barnes; Charles Vallancey 1788), variety-isolated document-level splits, license-gated CLDF + Parquet exports, and cross-linguistic 5-tokenizer fertility and held-out BPE probes.",
+  "upload_type": "dataset",
+  "license": "apache-2.0",
+  "creators": [
+    {
+      "name": "Contreras, Maria",
+      "affiliation": "Disentangle Lab"
+    }
+  ],
+  "keywords": [
+    "Yola",
+    "Forth and Bargy",
+    "yola1237",
+    "yol",
+    "Jacob Poole 1867",
+    "Charles Vallancey 1788",
+    "CLDF",
+    "Parquet",
+    "tokenization",
+    "historical linguistics",
+    "extinct languages",
+    "Disentangle Lab"
+  ],
+  "version": "0.1.1"
+}

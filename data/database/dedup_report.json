@@ -1,0 +1,19 @@
+{
+  "loaded_by_source": {
+    "poole_1867_glossary": 1411,
+    "poole_1867_verse": 231,
+    "vallancey_1788_memoir": 291
+  },
+  "deduplication": {
+    "input_units": 1933,
+    "kept_units": 1888,
+    "duplicates_removed": 45,
+    "duplicates_removed_by_source": {
+      "poole_1867_glossary": 34,
+      "poole_1867_verse": 7,
+      "vallancey_1788_memoir": 4
+    }
+  },
+  "redistributable_units": 1888,
+  "license_blocked_units_by_source": {}
+}

@@ -1,0 +1,90 @@
+{
+  "catalog_version": "1.0.0",
+  "language": {
+    "name": "Yola (Forth and Bargy dialect)",
+    "autonym": "Yola",
+    "iso_639_3": "yol (retired; merged into enm)",
+    "iso_639_3_active_parent": "enm",
+    "glottocode": "yola1237",
+    "family": "Indo-European > Germanic > West Germanic > Anglic (Middle English-derived)",
+    "region": "Baronies of Forth and Bargy, County Wexford, Ireland",
+    "status": "Extinct (19th century)"
+  },
+  "license_policy": {
+    "code_license": "Apache-2.0",
+    "default_text_layer_license": "Public Domain (primary texts) / CC-BY-4.0 (Disentangle Lab curation)",
+    "derived_annotation_license": "CC-BY-4.0 (Disentangle Lab)",
+    "layer_separation_rule": "Separate text/transliteration/normalization layers ('text' config) from annotation layers ('annotations' config) joined by unit_id, matching Disentangle Lab's cross-linguistic Parquet schema.",
+    "redistribution_rule": "Only sources with redistribution_allowed=true after independent verification of BOTH original text_license and digital annotation_license may be exported to public CLDF/Parquet bundles."
+  },
+  "sources": {
+    "poole_1867_glossary": {
+      "source_id": "poole_1867_glossary",
+      "title": "A Glossary, with some pieces of verse, of the old dialect of the English colony in the baronies of Forth and Bargy, county of Wexford, Ireland — Glossary (pp. 21-82)",
+      "citation": "Poole, Jacob (collected c. 1823-1827), edited by William Barnes (1867). A Glossary, with some pieces of verse, of the old dialect of the English colony in the baronies of Forth and Bargy, county of Wexford, Ireland. London: J. Russell Smith.",
+      "dialect": "forth_and_bargy",
+      "dialects_included": ["forth_and_bargy", "forth", "bargy"],
+      "period": "1823-1867",
+      "script_original": "latin",
+      "orthography_system": "poole_1867_latin",
+      "text_license": "Public Domain (published 1867; Jacob Poole d. 1827; William Barnes d. 1886)",
+      "annotation_license": "CC-BY-4.0 (Disentangle Lab)",
+      "redistribution_allowed": true,
+      "license_verified": true,
+      "license_verified_date": "2026-12-30",
+      "provenance_url": "https://archive.org/details/aglossarywithso00poolgoog",
+      "notes": "Primary lexical foundation for Yola. Includes entries marked * (Hore), † (Vallancey), and ‡ (Stanyhurst) as edited by William Barnes (1867). Digitized from Oxford University Library copy on Internet Archive."
+    },
+    "poole_1867_verse": {
+      "source_id": "poole_1867_verse",
+      "title": "A Glossary, with some pieces of verse, of the old dialect of the English colony in the baronies of Forth and Bargy — Songs, Metrical Pieces, Dialogue & 1836 Address (pp. 83-118)",
+      "citation": "Poole, Jacob & William Barnes (ed.) (1867). Songs, Metrical Pieces, etc. In A Glossary, with some pieces of verse, of the old dialect of the English colony in the baronies of Forth and Bargy, pp. 83-118. London: J. Russell Smith.",
+      "dialect": "forth",
+      "dialects_included": ["forth", "forth_and_bargy"],
+      "period": "1788-1867",
+      "script_original": "latin",
+      "orthography_system": "poole_1867_latin",
+      "text_license": "Public Domain (published 1867; includes 1836 Congratulatory Address to Earl Mulgrave by Edmund Hore)",
+      "annotation_license": "CC-BY-4.0 (Disentangle Lab)",
+      "redistribution_allowed": true,
+      "license_verified": true,
+      "license_verified_date": "2026-12-30",
+      "provenance_url": "https://archive.org/details/aglossarywithso00poolgoog",
+      "notes": "Parallel Forth (Yola) and English verse, dialogue, and prose pieces from pp. 83-118 of Barnes's 1867 edition of Poole."
+    },
+    "vallancey_1788_memoir": {
+      "source_id": "vallancey_1788_memoir",
+      "title": "Memoir of the Language, Manners, and Customs of an Anglo-Saxon Colony Settled in the Baronies of Forth and Bargie, in the County of Wexford, Ireland, in 1167, 1168, and 1169",
+      "citation": "Vallancey, Charles (1788). Memoir of the Language, Manners, and Customs of an Anglo-Saxon Colony Settled in the Baronies of Forth and Bargie, in the County of Wexford, Ireland, in 1167, 1168, and 1169. Transactions of the Royal Irish Academy, Vol. 2 (Antiquities), pp. 19-41.",
+      "dialect": "forth_and_bargy",
+      "dialects_included": ["forth_and_bargy", "forth"],
+      "period": "1788",
+      "script_original": "latin",
+      "orthography_system": "vallancey_1788_latin",
+      "text_license": "Public Domain (published 1788; Charles Vallancey d. 1812; JSTOR Early Journal Content)",
+      "annotation_license": "CC-BY-4.0 (Disentangle Lab)",
+      "redistribution_allowed": true,
+      "license_verified": true,
+      "license_verified_date": "2026-12-30",
+      "provenance_url": "https://archive.org/details/jstor-30079249",
+      "notes": "Earliest substantial vocabulary and continuous text ('A Yola Zong') of Forth and Bargy. Original 1788 typography uses long-s (ſ), preserved faithfully in text_original where present in OCR."
+    },
+    "dolan_omuirithe_1996": {
+      "source_id": "dolan_omuirithe_1996",
+      "title": "The Dialect of Forth and Bargy, Co. Wexford, Ireland",
+      "citation": "Dolan, Terence Patrick & Diarmaid Ó Muirithe (1996). The Dialect of Forth and Bargy, Co. Wexford, Ireland. Dublin: Four Courts Press.",
+      "dialect": "forth_and_bargy",
+      "dialects_included": ["forth_and_bargy", "forth", "bargy"],
+      "period": "1996",
+      "script_original": "latin",
+      "orthography_system": "standard_yola_latin",
+      "text_license": "IN COPYRIGHT (Dolan & Ó Muirithe 1996, Four Courts Press — NOT Public Domain)",
+      "annotation_license": "All Rights Reserved (Four Courts Press)",
+      "redistribution_allowed": false,
+      "license_verified": true,
+      "license_verified_date": "2026-12-30",
+      "provenance_url": "https://www.fourcourtspress.ie/",
+      "notes": "PERMANENTLY BLOCKED by LicenseGate: modern scholarly edition under copyright. Cataloged for bibliographic completeness and license-gate enforcement testing."
+    }
+  }
+}

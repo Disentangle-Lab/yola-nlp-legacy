@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "Yola NLP Legacy (yola1237 / yol): Multi-Layer Historical Corpus, NFC Normalizer, CLDF/Parquet Publisher, and Tokenization Probe"
+message: "If you use this pipeline or dataset, please cite it as below."
+type: software
+authors:
+  - family-names: "Contreras"
+    given-names: "Maria"
+    affiliation: "Disentangle Lab"
+version: "0.1.0"
+date-released: "2026-12-30"
+license: "Apache-2.0"
+repository-code: "https://github.com/disentangle-lab/yola-nlp-legacy"
+keywords:
+  - yola
+  - forth-and-bargy
+  - historical-linguistics
+  - low-resource-nlp
+  - cldf
+  - tokenization

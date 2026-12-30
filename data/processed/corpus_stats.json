@@ -1,0 +1,90 @@
+{
+  "corpus_version": "0.1.0",
+  "language": "Yola (yola1237 / yol)",
+  "redistributable_only": true,
+  "total_units": 1888,
+  "total_documents": 52,
+  "total_dialects": 3,
+  "single_word_units": 1631,
+  "unique_word_types_total": 1519,
+  "units_by_source": {
+    "poole_1867_glossary": 1377,
+    "poole_1867_verse": 224,
+    "vallancey_1788_memoir": 287
+  },
+  "units_by_type": {
+    "word": 1631,
+    "verse_line": 198,
+    "sentence": 46,
+    "phrase": 13
+  },
+  "dialects": {
+    "bargy": {
+      "units": 5,
+      "documents": 4,
+      "unique_word_types": 5,
+      "unit_types": {
+        "word": 5
+      },
+      "sources": {
+        "poole_1867_glossary": 5
+      },
+      "train_docs": 3,
+      "test_docs": 1,
+      "cross_split_word_overlap": {
+        "train_unique_word_types": 3,
+        "test_unique_word_types": 2,
+        "exact_overlap_types": 0,
+        "unseen_test_word_types": 2,
+        "overlap_rate_of_test": 0.0
+      }
+    },
+    "forth": {
+      "units": 201,
+      "documents": 10,
+      "unique_word_types": 0,
+      "unit_types": {
+        "verse_line": 198,
+        "sentence": 3
+      },
+      "sources": {
+        "poole_1867_verse": 181,
+        "vallancey_1788_memoir": 20
+      },
+      "train_docs": 8,
+      "test_docs": 2,
+      "cross_split_word_overlap": {
+        "train_unique_word_types": 0,
+        "test_unique_word_types": 0,
+        "exact_overlap_types": 0,
+        "unseen_test_word_types": 0,
+        "overlap_rate_of_test": 0.0
+      }
+    },
+    "forth_and_bargy": {
+      "units": 1682,
+      "documents": 42,
+      "unique_word_types": 1515,
+      "unit_types": {
+        "word": 1626,
+        "sentence": 43,
+        "phrase": 13
+      },
+      "sources": {
+        "poole_1867_glossary": 1372,
+        "poole_1867_verse": 43,
+        "vallancey_1788_memoir": 267
+      },
+      "train_docs": 32,
+      "test_docs": 10,
+      "cross_split_word_overlap": {
+        "train_unique_word_types": 1243,
+        "test_unique_word_types": 312,
+        "exact_overlap_types": 40,
+        "unseen_test_word_types": 272,
+        "overlap_rate_of_test": 0.1282
+      }
+    }
+  },
+  "morph_seg_status": "deferred_to_v0.2.0 (v0.1.0 focuses on NFC orthography normalization and English glosses)"
+}

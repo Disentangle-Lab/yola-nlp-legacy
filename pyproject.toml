@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=69.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "yola-nlp-legacy"
+version = "0.1.0"
+description = "Reproducible multi-layer computational linguistics corpus, versioned NFC orthography normalizer, document-level splits, CLDF + Parquet publisher, and cross-linguistic tokenization probe for Yola / Forth and Bargy dialect (Glottocode: yola1237, retired ISO 639-3: yol)."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+authors = [
+    { name = "Maria Contreras / Disentangle Lab" }
+]
+keywords = [
+    "yola",
+    "forth-and-bargy",
+    "wexford",
+    "middle-english",
+    "hiberno-english",
+    "extinct-languages",
+    "historical-linguistics",
+    "low-resource-nlp",
+    "tokenization",
+    "cldf",
+    "parquet",
+]
+dependencies = [
+    "pydantic>=2.7.0",
+    "pyarrow>=16.0.0",
+    "numpy>=1.26.0",
+    "scipy>=1.12.0",
+]
+
+[project.optional-dependencies]
+probe = [
+    "tiktoken>=0.7.0",
+    "transformers>=4.40.0",
+]
+dev = [
+    "pytest>=8.2.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-v"

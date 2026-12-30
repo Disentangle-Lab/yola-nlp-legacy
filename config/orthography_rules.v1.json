@@ -1,0 +1,101 @@
+{
+  "version": "1.1.0",
+  "language": "Yola (Forth and Bargy dialect, Glottocode: yola1237, retired ISO 639-3: yol)",
+  "notes": "Versioned deterministic Unicode NFC orthography normalization rules for historical Yola sources (Poole 1867, Vallancey 1788). Layer 1 (text_original) is NEVER modified; these rules produce Layer 3 (text_norm).",
+  "global_pre_rules": [
+    {
+      "id": "pre_curly_apostrophe",
+      "pattern": "[\\u2018\\u2019\\u02bc`]",
+      "replacement": "'",
+      "description": "Normalize typographic apostrophes to ASCII apostrophe"
+    },
+    {
+      "id": "pre_curly_quotes",
+      "pattern": "[\\u201c\\u201d]",
+      "replacement": "\"",
+      "description": "Normalize curly double quotes to ASCII double quote"
+    },
+    {
+      "id": "pre_long_s",
+      "pattern": "\\u017f",
+      "replacement": "s",
+      "description": "Normalize Unicode long-s (ſ) to standard s"
+    },
+    {
+      "id": "pre_collapse_ws",
+      "pattern": "\\s+",
+      "replacement": " ",
+      "description": "Collapse repeated whitespace"
+    }
+  ],
+  "source_rules": {
+    "poole_1867_latin": [
+      {
+        "id": "poole_strip_editorial_markers",
+        "pattern": "^[*♦†‡^]+\\s*",
+        "replacement": "",
+        "description": "Strip Barnes editorial provenance markers (* Hore, † Vallancey, ‡ Stanyhurst) in normalized layer"
+      },
+      {
+        "id": "poole_strip_brackets",
+        "pattern": "[\\[\\]]",
+        "replacement": "",
+        "description": "Remove square brackets used by Barnes around editorial headword restorations"
+      },
+      {
+        "id": "poole_caret_to_apostrophe",
+        "pattern": "\\^(?=[a-z])",
+        "replacement": "'",
+        "description": "Fix DjVu OCR caret misreading of Barnes apostrophe before letters (e.g., Baulk^s -> baulk's, A^m -> a'm)"
+      },
+      {
+        "id": "poole_strip_trailing_caret",
+        "pattern": "\\^+$",
+        "replacement": "",
+        "description": "Strip trailing OCR caret artifacts (e.g., Hallee^ -> hallee)"
+      },
+      {
+        "id": "poole_strip_edge_punct",
+        "pattern": "^[.,;:!?\"()]+|[.,;:!?\"()]+$",
+        "replacement": "",
+        "description": "Strip leading and trailing punctuation from headwords/lines"
+      }
+    ],
+    "vallancey_1788_latin": [
+      {
+        "id": "vallancey_strip_brackets",
+        "pattern": "[\\[\\]]",
+        "replacement": "",
+        "description": "Remove editorial brackets"
+      },
+      {
+        "id": "vallancey_strip_edge_punct",
+        "pattern": "^[.,;:!?\"()]+|[.,;:!?\"()]+$",
+        "replacement": "",
+        "description": "Strip leading and trailing punctuation"
+      }
+    ],
+    "standard_yola_latin": [
+      {
+        "id": "std_strip_edge_punct",
+        "pattern": "^[.,;:!?\"()]+|[.,;:!?\"()]+$",
+        "replacement": "",
+        "description": "Strip leading and trailing punctuation"
+      }
+    ]
+  },
+  "global_post_rules": [
+    {
+      "id": "post_collapse_ws",
+      "pattern": "\\s+",
+      "replacement": " ",
+      "description": "Final whitespace collapse"
+    },
+    {
+      "id": "post_strip_ws",
+      "pattern": "^\\s+|\\s+$",
+      "replacement": "",
+      "description": "Trim leading and trailing spaces"
+    }
+  ]
+}
