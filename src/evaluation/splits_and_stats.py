@@ -17,6 +17,7 @@ from pathlib import Path
 from typing import Any
 
 from src.connectors.base import LicenseGate
+from src.normalize.morphology import parse_morph_seg, verify_surface_alignment
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DB_CSV = REPO_ROOT / "data" / "database" / "yola_units.csv"
@@ -55,6 +56,18 @@ def build_splits_and_stats(
         by_source[r["source_id"]].append(r)
 
     word_rows = [r for r in rows if r["unit_type"] == "word" and " " not in r["text_norm"]]
+    exact_ok = 0
+    clitic_count = 0
+    affix_count = 0
+    mismatches: list[dict[str, str]] = []
+    for r in word_rows:
+        if r["morph_seg"] and verify_surface_alignment(r["text_norm"], r["morph_seg"]):
+            exact_ok += 1
+            parsed = parse_morph_seg(r["morph_seg"])
+            clitic_count += len(parsed.clitic_boundaries)
+            affix_count += len(parsed.affix_boundaries)
+        elif r["morph_seg"]:
+            mismatches.append({"id": r["id"], "text_norm": r["text_norm"], "morph_seg": r["morph_seg"]})
     rng = random.Random(seed)
     dialect_splits: dict[str, Any] = {}
     dialect_stats: dict[str, Any] = {}
@@ -130,7 +143,7 @@ def build_splits_and_stats(
         }
 
     stats = {
-        "corpus_version": "0.1.0",
+        "corpus_version": "0.2.0",
         "language": "Yola (yola1237 / yol)",
         "redistributable_only": redistributable_only,
         "total_units": len(rows),
@@ -141,7 +154,14 @@ def build_splits_and_stats(
         "units_by_source": {sid: len(lst) for sid, lst in sorted(by_source.items())},
         "units_by_type": dict(Counter(r["unit_type"] for r in rows)),
         "dialects": dialect_stats,
-        "morph_seg_status": "deferred_to_v0.2.0 (v0.1.0 focuses on NFC orthography normalization and English glosses)",
+        "morph_audit": {
+            "single_word_units": len(word_rows),
+            "exact_surface_match": exact_ok,
+            "mismatches": len(mismatches),
+            "clitic_boundaries_total": clitic_count,
+            "affix_boundaries_total": affix_count,
+            "mismatch_examples": mismatches[:20],
+        },
     }
 
     splits_payload = {

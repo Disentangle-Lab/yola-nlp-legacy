@@ -21,6 +21,7 @@ from src.dataset.build_cldf import build_cldf
 from src.dataset.build_parquet import build_parquet
 from src.evaluation.splits_and_stats import build_splits_and_stats
 from src.evaluation.tokenization_probe import apply_bpe, train_bpe
+from src.normalize.morphology import parse_morph_seg, segment_yola_word, verify_surface_alignment
 from src.normalize.orthography import YolaOrthographyNormalizer
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -73,7 +74,23 @@ def test_connectors_load_real_public_domain_sources() -> None:
     assert len(g_units) >= 1000
     assert len(v_units) >= 150
     assert len(val_units) >= 200
-    assert all(u.morph_seg == "" and u.boundary_gold_level == "unsegmented" for u in g_units[:20])
+    word_g = [u for u in g_units if u.unit_type == "word"][:50]
+    assert all(verify_surface_alignment(u.text_norm, u.morph_seg) for u in word_g)
+
+
+def test_yola_morphology_segmentation_and_boundaries() -> None:
+    seg1, gl1 = segment_yola_word("zoween", "Sowing")
+    assert seg1 == "zow-een" and gl1 == "full_gold"
+    p1 = parse_morph_seg(seg1, gl1)
+    assert p1.affix_boundaries == frozenset({3}) and p1.n_morphemes == 2
+
+    seg2, gl2 = segment_yola_word("baulk's", "Unsawed timber")
+    assert seg2 == "baulk='s" and gl2 == "partial_gold_clitic"
+    p2 = parse_morph_seg(seg2, gl2)
+    assert p2.clitic_boundaries == frozenset({5}) and p2.n_morphemes == 2
+
+    seg3, gl3 = segment_yola_word("hindreth", "A hundred")
+    assert seg3 == "hindreth" and gl3 == "full_gold"
 
 
 def test_deduplication_preserves_cross_document_and_drops_in_doc_dups() -> None:
@@ -153,4 +170,9 @@ def test_production_artifacts_exist() -> None:
     probe_json = REPO_ROOT / "data" / "processed" / "tokenization_probe.json"
     if probe_json.exists():
         data = json.loads(probe_json.read_text(encoding="utf-8"))
-        assert data["full_word_eval_count"] > 1000
+        assert data["audit"]["locked_unique_words"] > 1000
+        assert "mba" in data["llm_tokenizers"]["o200k_base"]
+    strat_json = REPO_ROOT / "data" / "processed" / "stratified_probe_v02.json"
+    if strat_json.exists():
+        sdata = json.loads(strat_json.read_text(encoding="utf-8"))
+        assert "poole_1867_glossary" in sdata["sources"]

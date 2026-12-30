@@ -17,6 +17,7 @@ from pathlib import Path
 
 from src.connectors.base import LicenseGate
 from src.database.schema import DialectId, UnitType, YolaUnit
+from src.normalize.morphology import segment_yola_word
 from src.normalize.orthography import YolaOrthographyNormalizer
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -211,6 +212,10 @@ class Poole1867GlossaryConnector:
                 unit_type: UnitType = "phrase" if " " in norm_res.text_norm else "word"
                 # Short gloss for Layer 5 (first clause, max 120 chars); full gloss in translation_en
                 short_gloss = re.split(r"[;.]", gloss_clean)[0].strip()[:120]
+                if unit_type == "word":
+                    morph_seg, gold_level = segment_yola_word(norm_res.text_norm, short_gloss)
+                else:
+                    morph_seg, gold_level = "", "unsegmented"
 
                 units.append(
                     YolaUnit(
@@ -224,10 +229,10 @@ class Poole1867GlossaryConnector:
                         text_original=raw_var.strip(),
                         text_translit=norm_res.text_translit,
                         text_norm=norm_res.text_norm,
-                        morph_seg="",
+                        morph_seg=morph_seg,
                         gloss=short_gloss,
                         gloss_status="attested",
-                        boundary_gold_level="unsegmented",
+                        boundary_gold_level=gold_level,
                         translation_en=gloss_clean[:400],
                         etymology_note=etym_note[:400],
                         unit_type=unit_type,

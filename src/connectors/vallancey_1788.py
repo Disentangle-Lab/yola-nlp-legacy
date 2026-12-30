@@ -15,6 +15,7 @@ from pathlib import Path
 
 from src.connectors.base import LicenseGate
 from src.database.schema import UnitType, YolaUnit
+from src.normalize.morphology import segment_yola_word
 from src.normalize.orthography import YolaOrthographyNormalizer
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -98,6 +99,10 @@ class Vallancey1788Connector:
             doc_counters[doc_id] = doc_counters.get(doc_id, 0) + 1
             seq += 1
             unit_type: UnitType = "phrase" if " " in norm_res.text_norm else "word"
+            if unit_type == "word":
+                morph_seg, gold_level = segment_yola_word(norm_res.text_norm, gloss[:120])
+            else:
+                morph_seg, gold_level = "", "unsegmented"
 
             units.append(
                 YolaUnit(
@@ -111,10 +116,10 @@ class Vallancey1788Connector:
                     text_original=head,
                     text_translit=norm_res.text_translit,
                     text_norm=norm_res.text_norm,
-                    morph_seg="",
+                    morph_seg=morph_seg,
                     gloss=gloss[:120],
                     gloss_status="attested",
-                    boundary_gold_level="unsegmented",
+                    boundary_gold_level=gold_level,
                     translation_en=gloss[:300],
                     etymology_note="Vallancey (1788), Trans. Royal Irish Academy Vol. 2",
                     unit_type=unit_type,

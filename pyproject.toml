@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "yola-nlp-legacy"
-version = "0.1.0"
+version = "0.2.0"
 description = "Reproducible multi-layer computational linguistics corpus, versioned NFC orthography normalizer, document-level splits, CLDF + Parquet publisher, and cross-linguistic tokenization probe for Yola / Forth and Bargy dialect (Glottocode: yola1237, retired ISO 639-3: yol)."
 readme = "README.md"
 requires-python = ">=3.11"

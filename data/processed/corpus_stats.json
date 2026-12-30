@@ -1,5 +1,5 @@
 {
-  "corpus_version": "0.1.0",
+  "corpus_version": "0.2.0",
   "language": "Yola (yola1237 / yol)",
   "redistributable_only": true,
   "total_units": 1888,
@@ -86,5 +86,12 @@
       }
     }
   },
-  "morph_seg_status": "deferred_to_v0.2.0 (v0.1.0 focuses on NFC orthography normalization and English glosses)"
+  "morph_audit": {
+    "single_word_units": 1631,
+    "exact_surface_match": 1631,
+    "mismatches": 0,
+    "clitic_boundaries_total": 29,
+    "affix_boundaries_total": 170,
+    "mismatch_examples": []
+  }
 }

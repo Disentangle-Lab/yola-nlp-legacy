@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0] - 2026-12-30
+### Added
+- Gloss-conditioned Yola morphological segmentation module (`src/normalize/morphology.py`) preserving typed clitic (`=`) and affix/compound (`-`) boundaries with 100% NFC surface alignment (`1,631 / 1,631` exact match, 0 mismatches).
+- Full Morphological Boundary Accuracy (MBA: Precision, Recall, F1, separate Clitic `=` and Affix `-` Recall), matched-k Monte Carlo random-cut baseline ($\Delta F_1$), and Spearman / Partial Spearman $\rho$ in `src/evaluation/tokenization_probe.py`.
+- Source- and morpheme-count-stratified probe (`src/evaluation/stratified_probe.py`) with paired bootstrap $\Delta\text{MBA-F1}$ comparisons across all 5 Disentangle Lab benchmark tokenizers.
+- Deterministic DjVu OCR caret cleanup (`orthography_rules.v1.json` v1.1.0), parallel verse continuation merging, GitHub Actions CI (`.github/workflows/ci.yml`), and Zenodo metadata (`.zenodo.json`).
+
 ## [0.1.0] - 2026-12-30
 ### Added
 - Reproducible 5-layer computational linguistics pipeline for **Yola** (`yola1237` / retired ISO 639-3 `yol`), adapted from `ainu-nlp-legacy` under **Apache License 2.0**.
